@@ -1,0 +1,13 @@
+from google import genai
+import os
+
+client = genai.Client(api_key="API_KEY")
+model1 = "gemini-2.5-flash"
+
+print("Gemini CLI. Type 'exit' to quit.")
+while True:
+    user = input("> ")
+    if user.strip().lower() in {"exit","quit"}:
+        break
+    resp = client.models.generate_content(model=model1, contents=user)
+    print(resp.text)
