@@ -1,13 +1,36 @@
-from google import genai
-import os
+Step 2: 
 
-client = genai.Client(api_key="API_KEY")
-model1 = "gemini-2.5-flash"
+gcloud compute ssh ollama-vm
 
-print("Gemini CLI. Type 'exit' to quit.")
-while True:
-    user = input("> ")
-    if user.strip().lower() in {"exit","quit"}:
-        break
-    resp = client.models.generate_content(model=model1, contents=user)
-    print(resp.text)
+Step 3:
+
+sudo apt update
+sudo apt install docker.io -y
+sudo systemctl start docker
+sudo systemctl enable docker
+
+Step 4: (Verify)
+
+nvidia-smi
+
+Step 5: (Run Ollama)
+docker run -d \
+  --gpus all \
+  -p 11434:11434 \
+  --name ollama \
+  ollama/ollama
+
+to check:
+
+docker ps
+
+Step 5: (Pull your model)
+
+docker exec -it ollama ollama pull dolphin-mistral
+
+Step 6: 
+
+curl http://localhost:11434/api/generate -d '{
+  "model": "dolphin-mistral",
+  "prompt": "Explain what cloud computing is in simple terms"
+}'
